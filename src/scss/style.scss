@@ -1,0 +1,146 @@
+@use "@coreui/coreui/scss/coreui" as * with ( 
+  $enable-deprecation-messages: false,
+);
+@use "@coreui/chartjs/scss/coreui-chartjs";
+@use "vendors/simplebar";
+:root {
+  color-scheme: light;
+}
+
+html {
+  data-coreui-theme: light;
+}
+
+body {
+  background-color: var(--cui-tertiary-bg);
+}
+
+.wrapper {
+  width: 100%;
+  padding-inline: var(--cui-sidebar-occupy-start, 0) var(--cui-sidebar-occupy-end, 0);
+  will-change: auto;
+  @include transition(padding .15s);
+}
+
+.header > .container-fluid,
+.sidebar-header {
+  min-height: calc(4rem + 1px); // stylelint-disable-line function-disallowed-list
+}
+
+.sidebar-brand-full {
+  margin-left: 3px;
+}
+
+.sidebar-header {
+  .nav-underline-border {
+    --cui-nav-underline-border-link-padding-x: 1rem;
+    --cui-nav-underline-border-gap: 0;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: calc(4rem + 1px); // stylelint-disable-line function-disallowed-list
+  }
+}
+
+.sidebar-toggler {
+  margin-inline-start: auto;
+}
+
+.sidebar-narrow,
+.sidebar-narrow-unfoldable:not(:hover) {
+  .sidebar-toggler {
+    margin-inline-end: auto;
+  }
+}
+
+.header > .container-fluid + .container-fluid {
+  min-height: 3rem;
+}
+
+.footer {
+  min-height: calc(3rem + 1px); // stylelint-disable-line function-disallowed-list
+}
+
+
+.header {
+  background-color: rgba(14, 132, 165, 0.95) !important;
+  backdrop-filter: blur(6px);
+}
+
+.sidebar {
+  background: linear-gradient(
+    180deg,
+    #0E84A5 0%,
+    #0b6f89 100%
+  );
+}
+
+body {
+  background-color: #F8FAFC !important;
+}
+.card {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+}
+a {
+  text-decoration: none;
+}
+
+.breadcrumb-item a {
+  color: #ffffff !important;
+  text-decoration: none;
+}
+
+.breadcrumb-item.active {
+  color: #ffffff !important;
+}
+
+.crm-card {
+  background: #ffffff;
+  border: 1px solid #e3e6ea;
+  border-radius: 12px;
+  transition: 0.2s ease;
+}
+
+.crm-card:hover {
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+.crm-title {
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.crm-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* Bordures métier */
+
+.border-quality {
+  border-left: 5px solid #f59e0b;
+}
+
+.border-agent {
+  border-left: 5px solid #3b82f6;
+}
+
+.border-ai {
+  border-left: 5px solid #ef4444;
+}
+
+.border-divergence {
+  border-left: 5px solid #8b5cf6;
+}
+/* Forcer les cartes CRM en blanc même en mode dark */
+
+.card,
+.crm-card {
+  background-color: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  color: #111827 !important;
+}
